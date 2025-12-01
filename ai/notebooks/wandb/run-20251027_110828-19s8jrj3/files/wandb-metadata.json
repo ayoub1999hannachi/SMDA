@@ -1,0 +1,24 @@
+{
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "CPython 3.13.2",
+  "startedAt": "2025-10-27T10:08:28.124390Z",
+  "program": "c:\\Users\\ayoub\\OneDrive\\Bureau\\pim2025\\SMDA\\smda_backend\\notebooks\\pim25.ipynb",
+  "codePath": "pim25.ipynb",
+  "codePathLocal": "pim25.ipynb",
+  "email": "ahannachi193@gmail.com",
+  "root": "c:\\Users\\ayoub\\OneDrive\\Bureau\\pim2025\\SMDA\\smda_backend\\notebooks",
+  "host": "DESKTOP-O13K2T0",
+  "executable": "c:\\Users\\ayoub\\OneDrive\\Bureau\\pim2025\\SMDA\\smda_backend\\venv\\Scripts\\python.exe",
+  "cpu_count": 4,
+  "cpu_count_logical": 8,
+  "disk": {
+    "/": {
+      "total": "498495004672",
+      "used": "362927431680"
+    }
+  },
+  "memory": {
+    "total": "17077706752"
+  },
+  "writerId": "nlntsun49ixk2ptenved1acsqdwf4moq"
+}
