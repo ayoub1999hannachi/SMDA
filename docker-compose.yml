@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo:6.0
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "27017:27017"
+
+  backend:
+    restart: unless-stopped
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "4000:4000"
+    env_file:
+      - ./backend/.env
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - mongo
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4000/api/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  ai:
+    restart: unless-stopped
+    build:
+      context: ./ai
+      dockerfile: Dockerfile
+    ports:
+      - "5001:5001"
+    env_file:
+      - ./ai/.env
+    environment:
+      - FLASK_ENV=production
+    volumes:
+      - ./uploads:/usr/src/app/uploads
+    depends_on:
+      - backend
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5001/" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  frontend:
+    restart: unless-stopped
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: http://backend:4000
+    ports:
+      - "80:80"
+    environment:
+      - VITE_API_BASE_URL=http://backend:4000
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
+  uploads_data:

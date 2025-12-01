@@ -11,5 +11,10 @@ def predict():
         "imagePath": data.get("imagePath")
     })
 
+
+@app.route('/', methods=['GET'])
+def root():
+    return jsonify({"ok": True, "service": "ai"})
+
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5001)

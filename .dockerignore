@@ -1,0 +1,13 @@
+.git
+.gitignore
+node_modules
+*.log
+.vscode
+.env
+**/__pycache__/
+**/*.pyc
+build
+dist
+uploads/
+wandb/
+tmp_uploads/

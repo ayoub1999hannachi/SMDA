@@ -1,0 +1,12 @@
+.git
+__pycache__
+*.pyc
+.env
+.vscode
+venv/
+*.ipynb
+build/
+dist/
+*.csv
+data/
+**/data/

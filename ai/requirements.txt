@@ -10,3 +10,5 @@ torchvision
 jupyter
 opencv-python
 pytorch-grad-cam
+flask
+gunicorn
